@@ -609,3 +609,6 @@ body.locked .demo-badge, .modal.open ~ .demo-badge { display: none; }
 }
 /* unconfirmed-price markers stay in menu.js data; hidden on the public site */
 .tag.confirm { display: none; }
+
+.stat b { white-space: nowrap; }
+@media (max-width: 380px) { .stats { gap: 14px; } .stat b { font-size: 22px; } .stat span { font-size: 11px; } }

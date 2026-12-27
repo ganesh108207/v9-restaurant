@@ -24,6 +24,9 @@ Demo cheyyadaniki: order place cheyandi → kotha tab lo `admin.html` (PIN `9999
 
 Local ga open cheyyali ante oka server kavali (ES modules): `npx serve .` ani run chesi http://localhost:3000 open cheyandi.
 
+## Update chesinappudu
+Push cheyyadaniki mundu `node tools/bump-version.mjs` run cheyandi. CSS/JS links ki kotha version number vastundi, so phones paatha cached files vaadavu.
+
 ## Go-live steps
 1. **Owner details:** `assets/js/config.js` lo `TODO` values anni maarchandi (WhatsApp, UPI ID, hours, fees).
 2. **Menu:** `assets/js/menu.js` lo `c: true` unna items owner tho confirm chesi `c: true` teeseyandi.

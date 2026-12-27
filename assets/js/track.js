@@ -1,6 +1,6 @@
-import { CONFIG } from "./config.js";
-import { store, STATUS_FLOW, STATUS_LABEL } from "./store.js";
-import { $, rupee, esc, km, waLink, upiLink, makeMap, pin, fmtTime, demoBadge } from "./ui.js";
+import { CONFIG } from "./config.js?v=202612271334";
+import { store, STATUS_FLOW, STATUS_LABEL } from "./store.js?v=202612271334";
+import { $, rupee, esc, km, waLink, upiLink, makeMap, pin, fmtTime, demoBadge } from "./ui.js?v=202612271334";
 
 const params = new URLSearchParams(location.search);
 const mine = (() => { try { return JSON.parse(localStorage.getItem("v9.myOrders")) || []; } catch { return []; } })();

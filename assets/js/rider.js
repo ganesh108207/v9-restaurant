@@ -1,6 +1,6 @@
-import { CONFIG } from "./config.js";
-import { store, DEMO } from "./store.js";
-import { $, rupee, esc, toast, km, makeMap, pin } from "./ui.js";
+import { CONFIG } from "./config.js?v=202612271334";
+import { store, DEMO } from "./store.js?v=202612271334";
+import { $, rupee, esc, toast, km, makeMap, pin } from "./ui.js?v=202612271334";
 
 const wantId = new URLSearchParams(location.search).get("id");
 let orders = [], activeId = null, watchId = null, simTimer = null, wake = null, lastSent = null, map, meM, dstM, started = false;
