@@ -1,7 +1,7 @@
-import { CONFIG } from "./config.js?v=202612271334";
-import { MENU, priceOf } from "./menu.js?v=202612271334";
-import { store, DEMO, STATUS_LABEL } from "./store.js?v=202612271334";
-import { $, $$, rupee, esc, toast, ping, fmtTime, waLink } from "./ui.js?v=202612271334";
+import { CONFIG } from "./config.js?v=20261227133510";
+import { MENU, priceOf } from "./menu.js?v=20261227133510";
+import { store, DEMO, STATUS_LABEL } from "./store.js?v=20261227133510";
+import { $, $$, rupee, esc, toast, ping, fmtTime, waLink } from "./ui.js?v=20261227133510";
 
 let settings = null, orders = [], known = null, alerts = false, unsubOrders = null;
 

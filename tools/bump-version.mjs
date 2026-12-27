@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), "..");
-const v = new Date().toISOString().replace(/\D/g, "").slice(0, 12);
+const v = new Date().toISOString().replace(/\D/g, "").slice(0, 14);
 const files = [
   ...fs.readdirSync(root).filter((f) => f.endsWith(".html")).map((f) => path.join(root, f)),
   ...fs.readdirSync(path.join(root, "assets/js")).map((f) => path.join(root, "assets/js", f)),

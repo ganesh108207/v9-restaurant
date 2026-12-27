@@ -1,7 +1,7 @@
-import { CONFIG } from "./config.js?v=202612271334";
-import { MENU, ITEM_INDEX, minPrice } from "./menu.js?v=202612271334";
-import { store, newId, newCode, DEMO } from "./store.js?v=202612271334";
-import { $, $$, rupee, esc, toast, reveal, reduceMotion, buildSlots, isOpenNow, km, feeForKm, orderText, waLink, upiLink, demoBadge, makeMap, pin } from "./ui.js?v=202612271334";
+import { CONFIG } from "./config.js?v=20261227133510";
+import { MENU, ITEM_INDEX, minPrice } from "./menu.js?v=20261227133510";
+import { store, newId, newCode, DEMO } from "./store.js?v=20261227133510";
+import { $, $$, rupee, esc, toast, reveal, reduceMotion, buildSlots, isOpenNow, km, feeForKm, orderText, waLink, upiLink, demoBadge, makeMap, pin } from "./ui.js?v=20261227133510";
 
 // ---------------- state ----------------
 const LS = { cart: "v9.cart", mode: "v9.mode", me: "v9.me", mine: "v9.myOrders" };
