@@ -221,7 +221,7 @@ const heroImg = $("#heroImg");
 addEventListener("scroll", () => {
   const y = scrollY, nav = $("#nav");
   nav.classList.toggle("scrolled", y > 20);
-  const hide = y > lastY && y > 600 && !document.body.classList.contains("locked");
+  const hide = innerWidth > 960 && y > lastY && y > 600 && !document.body.classList.contains("locked");
   nav.classList.toggle("hide", hide); document.body.classList.toggle("nav-hidden", hide);
   lastY = y;
   if (!reduceMotion && y < innerHeight * 1.2) heroImg.style.transform = `translate3d(0, ${y * 0.25}px, 0) scale(${1 + y * 0.0002})`;
@@ -492,7 +492,22 @@ function trackPill() {
   const recent = mine.find((m) => Date.now() - m.at < 6 * 3600e3);
   const p = $("#trackPill");
   if (recent) { p.href = `track.html?id=${recent.id}`; p.classList.add("show"); } else p.classList.remove("show");
+  $("#mTrack").href = recent ? `track.html?id=${recent.id}` : "track.html";
+  $("#mTrack").classList.toggle("live", !!recent);
+  $("#mTrackSub").textContent = recent ? `● Live · ${recent.code}` : "See your order status";
 }
+
+// ---------------- mobile menu ----------------
+function setMenu(open) {
+  $("#mnav").classList.toggle("open", open); $("#mnav").setAttribute("aria-hidden", String(!open));
+  $("#menuBtn").setAttribute("aria-expanded", String(open)); $("#menuBtn").setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  document.body.classList.toggle("menu-open", open); document.body.classList.toggle("locked", open);
+}
+$("#menuBtn").onclick = () => setMenu(!$("#mnav").classList.contains("open"));
+$$("#mnav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+$("#mWa").href = waLink("Hi V9! I have a question about ordering.");
+if (CONFIG.phone) $("#mCall").href = "tel:" + CONFIG.phone.replace(/\s/g, ""); else $("#mCall").hidden = true;
 
 // ---------------- boot ----------------
 let first = true;
