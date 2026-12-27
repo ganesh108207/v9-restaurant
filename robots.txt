@@ -1,0 +1,3 @@
+# Demo build — not indexed until the owner approves going live
+User-agent: *
+Disallow: /

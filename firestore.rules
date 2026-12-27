@@ -1,0 +1,58 @@
+rules_version = '2';
+// V9 — Firestore security rules (free Spark plan).
+// Customers: can create an order and read ONE order by its secret id (tracking link).
+// Staff (uid listed in /staff): can read all orders, update status, share rider GPS, change settings.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isStaff() {
+      return request.auth != null && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+    function settings() {
+      return get(/databases/$(database)/documents/config/settings).data;
+    }
+    function validOrder(o) {
+      return o.keys().hasOnly(['id','code','createdAt','mode','status','items','subtotal','deliveryFee','packing','total',
+                               'customer','address','slotKey','slotLabel','payment','paid','note','rider','history'])
+        && o.id is string && o.id.size() == 20
+        && o.status == 'new' && o.paid == false && o.rider == null
+        && o.mode in ['delivery', 'takeaway']
+        && o.payment in ['upi', 'cod']
+        && o.items is list && o.items.size() > 0 && o.items.size() <= 60
+        && o.total is number && o.total > 0 && o.total < 50000
+        && o.customer.name is string && o.customer.name.size() <= 50
+        && o.customer.phone.matches('^\\+91[6-9][0-9]{9}$')
+        && o.note is string && o.note.size() <= 140
+        && o.createdAt is number && o.createdAt > request.time.toMillis() - 300000 && o.createdAt < request.time.toMillis() + 300000;
+    }
+
+    match /orders/{id} {
+      allow get: if true;                       // anyone with the secret tracking link
+      allow list: if isStaff();
+      allow create: if request.resource.data.id == id && validOrder(request.resource.data)
+                    && settings().accepting == true;
+      allow update: if isStaff();
+      allow delete: if false;
+    }
+
+    // per-slot order counters (rush control)
+    match /slots/{key} {
+      allow read: if true;
+      allow create: if request.resource.data.count == 1 && request.resource.data.keys().hasOnly(['count', 'day']);
+      allow update: if request.resource.data.count == resource.data.count + 1
+                    && request.resource.data.count <= settings().slotCapacity
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count']);
+      allow update, delete: if isStaff();
+    }
+
+    match /config/settings {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    match /staff/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;                    // add staff from the Firebase console only
+    }
+  }
+}

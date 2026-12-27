@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V9 — Owner dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0907">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a3d'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-style='italic' font-size='30' text-anchor='middle' fill='white'%3EV9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="login" id="login" style="display:none">
+  <form class="panel" id="loginForm">
+    <div class="logo" style="margin-bottom:22px"><span class="logo-mark">V9</span><span>V9<small>Owner dashboard</small></span></div>
+    <div class="field" id="emailField"><label for="email">Email</label><input id="email" type="email" autocomplete="username"></div>
+    <div class="field"><label for="pass" id="passLabel">Password</label><input id="pass" type="password" autocomplete="current-password"></div>
+    <button class="btn block">Sign in</button>
+    <p class="muted" id="loginHint" style="font-size:13px;margin:14px 0 0"></p>
+  </form>
+</div>
+
+<div id="app" style="display:none">
+  <header class="app-top"><div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark">V9</span><span>V9<small>Owner dashboard</small></span></a>
+    <div class="right">
+      <a class="btn ghost sm" href="rider.html" target="_blank">Rider app ↗</a>
+      <button class="btn ghost sm" id="soundBtn">🔔 Enable alerts</button>
+      <button class="btn ghost sm" id="outBtn">Sign out</button>
+    </div>
+  </div></header>
+  <main class="page"><div class="wrap" style="width:min(1400px,100% - 28px)">
+    <div class="kpis" id="kpis"></div>
+    <div class="controls" id="controls">
+      <label class="ctl"><span><b>Taking orders</b><small>Turn off to pause the website</small></span><span class="toggle" style="height:auto;padding:0;box-shadow:none;background:none"><input type="checkbox" data-set="accepting"><span class="switch"></span></span></label>
+      <label class="ctl"><span><b>Kitchen busy</b><small>Hides ASAP, slots only</small></span><span class="toggle" style="height:auto;padding:0;box-shadow:none;background:none"><input type="checkbox" data-set="busy"><span class="switch"></span></span></label>
+      <label class="ctl"><span><b>Delivery</b><small>Allow delivery orders</small></span><span class="toggle" style="height:auto;padding:0;box-shadow:none;background:none"><input type="checkbox" data-set="delivery"><span class="switch"></span></span></label>
+      <label class="ctl"><span><b>Takeaway</b><small>Allow pickup orders</small></span><span class="toggle" style="height:auto;padding:0;box-shadow:none;background:none"><input type="checkbox" data-set="takeaway"><span class="switch"></span></span></label>
+      <label class="ctl"><span><b>Prep time</b><small>Minutes, shown to customers</small></span><input class="input" type="number" min="5" max="120" data-num="prepMinutes"></label>
+      <label class="ctl"><span><b>Orders per slot</b><small>Per 30 min, controls the rush</small></span><input class="input" type="number" min="1" max="500" data-num="slotCapacity"></label>
+    </div>
+    <div class="field" style="max-width:640px"><label for="notice">Banner message on website (optional)</label><input id="notice" maxlength="90" placeholder="e.g. Sankranti special: free Coke on combos!"></div>
+
+    <div class="tabs"><button class="on" data-tab="board">Orders</button><button data-tab="soldout">Sold out items</button><button data-tab="demo" id="demoTab" hidden>Demo</button></div>
+    <section id="tab-board"><div class="board" id="board"></div></section>
+    <section id="tab-soldout" hidden><p class="muted">Tick items that are finished for today. Customers see “Sold out” instantly.</p><div class="so-list" id="soList"></div></section>
+    <section id="tab-demo" hidden><div class="panel" style="max-width:520px"><h3 style="font-size:24px">Demo data</h3><p class="muted">Orders in demo mode live only in this browser. Clear them before showing the owner.</p><button class="btn ghost" id="resetBtn">Clear all demo orders</button></div></section>
+  </div></main>
+</div>
+<script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

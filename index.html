@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V9 Multi Cuisine Restaurant — Order Online · Delivery & Takeaway · Surampalem</title>
+<meta name="description" content="Order biryani, curries, tandoori and Chinese from V9 Multi Cuisine Restaurant, Surampalem. Delivery to Aditya University & Pragati Engineering College, or quick takeaway.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0907">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a3d'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-style='italic' font-size='30' text-anchor='middle' fill='white'%3EV9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="V9 home"><span class="logo-mark">V9</span><span>V9<small>Multi Cuisine</small></span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#combos">Combos</a><a href="#menu">Menu</a><a href="#how">How it works</a><a href="#visit">Find us</a>
+    </nav>
+    <a class="track-pill" id="trackPill" href="track.html"><span class="dot-live"></span>Track order</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="count" id="cartCount">0</span><span id="cartTotalTop">₹0</span>
+    </button>
+  </div>
+</header>
+<div class="status-strip" id="statusStrip"></div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"><img src="assets/img/hero.jpg" alt="" id="heroImg"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow fade-up" style="animation-delay:.1s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-7.5 8-13a8 8 0 1 0-16 0c0 5.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+          Surampalem · near Aditya &amp; Pragati
+        </span>
+        <h1 class="split" data-split>Hot biryani, <em>right to</em> your hostel door.</h1>
+        <p class="lead fade-up" style="animation-delay:.75s">Order online for delivery or skip the queue with takeaway. Biryani, curries, tandoori and Chinese, cooked fresh at V9.</p>
+        <div class="hero-cta fade-up" style="animation-delay:.9s">
+          <a href="#menu" class="btn">Order now <span class="arrow">→</span></a>
+          <a href="#combos" class="btn ghost">See combos</a>
+        </div>
+        <div class="stats fade-up" style="animation-delay:1.05s">
+          <div class="stat"><b id="statDishes">150+</b><span>dishes on the menu</span></div>
+          <div class="stat"><b>₹90</b><span>biryani for students</span></div>
+          <div class="stat"><b id="statPrep">~25 min</b><span>kitchen to you</span></div>
+        </div>
+      </div>
+      <div class="hero-visual fade-up" style="animation-delay:.5s">
+        <div class="hero-card"><img src="assets/img/biryani.jpg" alt="V9 Special Biryani"><div class="cap"><b>V9 Special<br>Biryani</b><span>₹220</span></div></div>
+        <div class="float-chip a"><span class="ic">🛵</span><div>Live tracking<small>Watch your rider on the map</small></div></div>
+        <div class="float-chip b"><span class="ic">⚡</span><div>Takeaway<small>Pick a time, skip the wait</small></div></div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- COMBOS -->
+  <section class="sec" id="combos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-reveal>Squad meals</span><h2 data-reveal data-delay="80">V9 special <em>combos</em></h2></div>
+        <p data-reveal data-delay="160">Six dishes, two naans and a cold drink in one order. Made for birthdays, project nights and hostel parties.</p>
+      </div>
+      <div class="combos" id="comboGrid"></div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-reveal>Student pocket</span><h2 data-reveal data-delay="80">₹100 <em>&amp; under</em></h2></div>
+        <p data-reveal data-delay="160">End-of-month budget? These are still on the table.</p>
+      </div>
+      <div class="scroller" id="budget"></div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="sec" id="menu" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-reveal>Full menu</span><h2 data-reveal data-delay="80">What are you <em>craving?</em></h2></div>
+      </div>
+      <div class="menu-tools" data-reveal>
+        <label class="search"><span class="sr-only">Search the menu</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="Search biryani, paneer, 65…" autocomplete="off">
+        </label>
+        <label class="toggle"><input type="checkbox" id="vegOnly"><span class="switch"></span>Veg only</label>
+      </div>
+      <div class="cat-bar"><nav class="cat-scroll" id="catBar" aria-label="Menu categories"></nav></div>
+      <div id="menuList"></div>
+      <p class="no-results" id="noResults">No dishes match that. Try “chicken” or “paneer”.</p>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sec" id="how" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-reveal>Simple</span><h2 data-reveal data-delay="80">Order in <em>three taps</em></h2></div>
+        <p data-reveal data-delay="160">No app, no login, no sign-up. Pay with UPI or cash.</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-reveal><span class="num">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div><h3>Pick your food</h3><p>Browse the full V9 menu, filter veg, and add dishes in a tap.</p></div>
+        <div class="step" data-reveal data-delay="100"><span class="num">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-7.5 8-13a8 8 0 1 0-16 0c0 5.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg></div><h3>Delivery or takeaway</h3><p>Share your live location for delivery, or pick a time slot to collect it hot.</p></div>
+        <div class="step" data-reveal data-delay="200"><span class="num">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h3l3 6M5.5 17.5 9 9h6l3.5 8.5"/></svg></div><h3>Track it live</h3><p>Follow every step, from kitchen to rider, on a live map.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="sec" id="visit">
+    <div class="wrap visit">
+      <div class="panel" data-reveal>
+        <h3>Find V9</h3>
+        <dl class="kv">
+          <dt>Where</dt><dd id="vArea"></dd>
+          <dt>Hours</dt><dd id="vHours"></dd>
+          <dt>Call</dt><dd><a id="vPhone"></a></dd>
+          <dt>Delivery</dt><dd id="vDelivery"></dd>
+        </dl>
+        <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn ghost sm" id="vMaps" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          <a class="btn wa sm" id="vWa" target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+      <div class="panel big-cta" data-reveal data-delay="120">
+        <h3>Hungry between classes?</h3>
+        <p class="muted" style="margin:0">Order now and pick it up on your way, or have it at your hostel gate.</p>
+        <a href="#menu" class="btn">Start your order <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> V9 Multi Cuisine Restaurant, Surampalem</span><span><a href="track.html">Track order</a> · <a href="admin.html">Staff</a></span></div></footer>
+
+<!-- mobile cart bar -->
+<button class="cart-bar" id="cartBar"><span><span id="barCount">0 items</span><small id="barMode">Delivery</small></span><span class="go"><span id="barTotal">₹0</span> · View cart →</span></button>
+
+<!-- CART DRAWER -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order" aria-hidden="true">
+  <div class="drawer-head">
+    <button class="icon-btn back" id="backBtn" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h3 id="drawerTitle">Your order</h3>
+    <button class="icon-btn" id="closeBtn" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="steps-wrap">
+    <!-- step 1: cart -->
+    <div class="pane" id="pane1">
+      <div class="mode-switch" id="modeSwitch" data-mode="delivery">
+        <button data-m="delivery" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h3l3 6M5.5 17.5 9 9h6l3.5 8.5"/></svg>Delivery</button>
+        <button data-m="takeaway"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>Takeaway</button>
+      </div>
+      <div id="lines"></div>
+      <div id="billBox"></div>
+    </div>
+    <!-- step 2: details -->
+    <div class="pane right" id="pane2">
+      <form id="checkout" novalidate>
+        <div id="deliveryBox">
+          <span class="flabel">Delivery location</span>
+          <button type="button" class="gps-btn" id="gpsBtn">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></span>
+            <span><b id="gpsTitle">Use my current location</b><small id="gpsSub">Most accurate. Drag the pin to adjust.</small></span>
+          </button>
+          <div class="mini-map" id="miniMap"></div>
+          <div class="or">or pick your area</div>
+          <div class="chips" id="landmarks"></div>
+          <div class="field" style="margin-top:14px"><label for="addr">Hostel / room / house details</label><textarea id="addr" placeholder="e.g. Boys hostel block C, room 214, main gate" maxlength="200"></textarea></div>
+        </div>
+        <span class="flabel" id="whenLabel">When?</span>
+        <div class="chips" id="slots" style="margin-bottom:18px"></div>
+        <div class="two">
+          <div class="field"><label for="cname">Your name</label><input id="cname" autocomplete="name" maxlength="50" placeholder="Name"></div>
+          <div class="field"><label for="cphone">Phone</label><div class="phone-wrap"><span>+91</span><input id="cphone" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number"></div></div>
+        </div>
+        <span class="flabel">Payment</span>
+        <div class="pay-opts" id="payOpts">
+          <button type="button" class="pay on" data-p="upi"><b>UPI</b><small>GPay · PhonePe · Paytm</small></button>
+          <button type="button" class="pay" data-p="cod"><b id="codLabel">Cash on delivery</b><small>Pay when you get it</small></button>
+        </div>
+        <div class="field" style="margin-top:14px"><label for="note">Note for the kitchen (optional)</label><input id="note" maxlength="140" placeholder="Less spicy, extra onions…"></div>
+        <div id="billBox2"></div>
+      </form>
+    </div>
+  </div>
+  <div class="drawer-foot"><button class="btn block" id="primaryBtn">Continue</button></div>
+</aside>
+
+<!-- SUCCESS -->
+<div class="scrim" id="scrim2"></div>
+<div class="modal" id="success" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="modal-card">
+    <button class="icon-btn x" id="sClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="check"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 id="sTitle">Order placed!</h3>
+    <div class="code" id="sCode">V9-0000</div>
+    <p class="muted" id="sText" style="margin:8px 0 0"></p>
+    <div class="qr" id="qr"></div>
+    <div class="stack">
+      <a class="btn" id="sPay" hidden>Pay ₹0 with UPI</a>
+      <a class="btn wa" id="sWa" target="_blank" rel="noopener">Send order on WhatsApp</a>
+      <a class="btn ghost" id="sTrack">Track my order →</a>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/qrcode.js"></script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track your order — V9</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0907">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a3d'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-style='italic' font-size='30' text-anchor='middle' fill='white'%3EV9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/leaflet.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="app-top"><div class="wrap">
+  <a href="index.html" class="logo"><span class="logo-mark">V9</span><span>V9<small>Order tracking</small></span></a>
+  <div class="right"><a class="btn ghost sm" id="callBtn">Call V9</a></div>
+</div></header>
+
+<main class="page"><div class="wrap">
+  <div id="notFound" class="panel" style="display:none;text-align:center;max-width:520px;margin:40px auto">
+    <h3>Order not found</h3>
+    <p class="muted">Check the link from your WhatsApp message, or place a new order.</p>
+    <div id="recent" style="display:grid;gap:8px;margin:16px 0"></div>
+    <a href="index.html#menu" class="btn">Go to menu</a>
+  </div>
+
+  <div id="view" style="display:none">
+    <div class="sec-head" style="margin-bottom:22px">
+      <div><span class="kicker" id="tKicker">Delivery</span><h2 id="tTitle" style="font-size:clamp(34px,5vw,56px)">Order placed</h2></div>
+      <span class="code chip" id="tCode"></span>
+    </div>
+    <div class="track-grid">
+      <div class="track-map" id="mapBox">
+        <div id="map" style="position:absolute;inset:0"></div>
+        <div class="overlay"><div class="eta-card" id="eta" style="display:none"><span>Rider is</span><b id="etaVal">—</b><span id="etaSub"></span></div></div>
+        <div class="map-wait" id="mapWait"><div><div class="cook">V9</div><h3 style="font-size:26px;margin:12px 0 6px" id="waitTitle">Cooking your food</h3><p class="muted" style="margin:0" id="waitSub">The map goes live when your rider leaves.</p></div></div>
+      </div>
+      <div>
+        <div class="panel" style="padding:28px">
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <div class="panel" style="padding:24px;margin-top:16px">
+          <span class="flabel">Your order</span>
+          <div id="tItems"></div>
+          <div class="bill" id="tBill" style="margin-top:12px"></div>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <a class="btn sm" id="tPay" hidden>Pay with UPI</a>
+            <a class="btn wa sm" id="tWa" target="_blank" rel="noopener">WhatsApp V9</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></main>
+<script src="assets/vendor/leaflet.js"></script>
+<script type="module" src="assets/js/track.js"></script>
+</body>
+</html>
