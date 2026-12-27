@@ -1,7 +1,7 @@
-import { CONFIG } from "./config.js?v=20261227133510";
-import { MENU, ITEM_INDEX, minPrice } from "./menu.js?v=20261227133510";
-import { store, newId, newCode, DEMO } from "./store.js?v=20261227133510";
-import { $, $$, rupee, esc, toast, reveal, reduceMotion, buildSlots, isOpenNow, km, feeForKm, orderText, waLink, upiLink, demoBadge, makeMap, pin } from "./ui.js?v=20261227133510";
+import { CONFIG } from "./config.js?v=20261227134348";
+import { MENU, ITEM_INDEX, minPrice } from "./menu.js?v=20261227134348";
+import { store, newId, newCode, DEMO } from "./store.js?v=20261227134348";
+import { $, $$, rupee, esc, toast, reveal, reduceMotion, buildSlots, isOpenNow, km, feeForKm, orderText, waLink, upiLink, demoBadge, makeMap, pin } from "./ui.js?v=20261227134348";
 
 // ---------------- state ----------------
 const LS = { cart: "v9.cart", mode: "v9.mode", me: "v9.me", mine: "v9.myOrders" };
@@ -107,7 +107,7 @@ function renderMenu() {
   $("#budget").innerHTML = cheap.map((it, i) => `
     <div class="mini" data-reveal data-delay="${i * 60}" data-item="${it.id}">${markEl(it.veg)}<div class="p">${rupee(minPrice(it))}</div><div class="n">${esc(it.n)}</div><div class="ctl-slot">${controlHTML(it)}</div></div>`).join("");
   reveal();
-  spy();
+  filter();
 }
 
 /** refresh only the +/− controls (cheap, keeps animations) */
@@ -184,7 +184,12 @@ document.addEventListener("click", (e) => {
   else if (btn.dataset.act === "dec") setQty(k, (cart.get(k)?.q || 0) - 1);
 });
 
-// ---------------- search & filter ----------------
+// ---------------- category tabs + search ----------------
+// One category at a time (tap a chip or swipe left/right). Search shows matches from every category.
+let activeCat = "nv-biryani";
+const catIds = MENU.map((c) => c.id);
+const visibleCats = () => catIds.filter((id) => $(`[data-catwrap="${id}"]`).dataset.match > 0);
+
 function filter() {
   const q = $("#search").value.trim().toLowerCase(), veg = $("#vegOnly").checked;
   let any = false;
@@ -194,26 +199,67 @@ function filter() {
       const ok = (!q || row.dataset.name.includes(q)) && (!veg || row.dataset.veg === "1");
       row.classList.toggle("hidden", !ok); if (ok) shown++;
     });
-    cat.style.display = shown ? "" : "none"; if (shown) any = true;
+    cat.dataset.match = shown; if (shown) any = true;
     $(`#catBar [data-cat="${cat.dataset.catwrap}"]`).style.display = shown ? "" : "none";
   });
+  $("#menuList").classList.toggle("searching", !!q);
   $("#noResults").style.display = any ? "none" : "block";
+  if (!q && !visibleCats().includes(activeCat)) {
+    // jump to the nearest category that still has dishes (e.g. Non-Veg Curries → Veg Curries)
+    const at = catIds.indexOf(activeCat), vis = visibleCats();
+    activeCat = vis.sort((a, b) => Math.abs(catIds.indexOf(a) - at) - Math.abs(catIds.indexOf(b) - at))[0] || activeCat;
+  }
+  showCat(activeCat, 0);
 }
+
+function showCat(id, dir = 0) {
+  activeCat = id;
+  const searching = $("#menuList").classList.contains("searching");
+  $$("[data-catwrap]").forEach((c) => {
+    const on = searching ? c.dataset.match > 0 : c.dataset.catwrap === id;
+    c.classList.toggle("on", on);
+    if (on && dir && !reduceMotion) { c.classList.remove("in-l", "in-r"); void c.offsetWidth; c.classList.add(dir > 0 ? "in-r" : "in-l"); }
+  });
+  $$("#catBar a").forEach((a) => a.classList.toggle("active", !searching && a.dataset.cat === id));
+  const chip = $(`#catBar [data-cat="${id}"]`);
+  if (chip) $("#catBar").scrollTo({ left: chip.offsetLeft - ($("#catBar").clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
+  // prev / next buttons under the list
+  const vis = visibleCats(), i = vis.indexOf(id), name = (cid) => MENU.find((c) => c.id === cid).name;
+  const prev = vis[i - 1], next = vis[i + 1];
+  $("#catNav").innerHTML = searching || i < 0 ? "" :
+    `${prev ? `<button class="cat-step" data-goto="${prev}"><small>Previous</small>← ${esc(name(prev))}</button>` : "<span></span>"}
+     ${next ? `<button class="cat-step next" data-goto="${next}"><small>Next</small>${esc(name(next))} →</button>` : ""}`;
+}
+
+function goCat(id, dir) {
+  if (!id || id === activeCat) return;
+  showCat(id, dir ?? Math.sign(catIds.indexOf(id) - catIds.indexOf(activeCat)));
+  // keep the category bar in view so the new list starts at the top
+  const bar = $(".cat-bar"), top = $("#menuList").getBoundingClientRect().top + scrollY - bar.offsetHeight - $("#nav").offsetHeight - 8;
+  if (scrollY > top + 10 || $("#menuList").getBoundingClientRect().top > innerHeight * 0.6) scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+}
+
+$("#catBar").addEventListener("click", (e) => {
+  const a = e.target.closest("[data-cat]"); if (!a) return;
+  e.preventDefault();
+  if ($("#search").value) { $("#search").value = ""; filter(); }
+  goCat(a.dataset.cat);
+});
+$("#catNav").addEventListener("click", (e) => { const b = e.target.closest("[data-goto]"); if (b) goCat(b.dataset.goto); });
+
+// swipe left / right on phones
+let sx = 0, sy = 0, st = 0;
+$("#menuList").addEventListener("touchstart", (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+$("#menuList").addEventListener("touchend", (e) => {
+  if ($("#menuList").classList.contains("searching")) return;
+  const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - st > 700) return;
+  const vis = visibleCats(), i = vis.indexOf(activeCat);
+  goCat(vis[i + (dx < 0 ? 1 : -1)], dx < 0 ? 1 : -1);
+}, { passive: true });
+
 $("#search").addEventListener("input", filter);
 $("#vegOnly").addEventListener("change", filter);
-
-// category scroll-spy
-function spy() {
-  const links = $$("#catBar a");
-  const io = new IntersectionObserver((ents) => {
-    for (const e of ents) if (e.isIntersecting) {
-      links.forEach((l) => l.classList.toggle("active", l.dataset.cat === e.target.dataset.catwrap));
-      const a = $(`#catBar [data-cat="${e.target.dataset.catwrap}"]`);
-      a && $("#catBar").scrollTo({ left: a.offsetLeft - 20, behavior: "smooth" });
-    }
-  }, { rootMargin: "-35% 0px -60% 0px" });
-  $$("[data-catwrap]").forEach((c) => io.observe(c));
-}
 
 // ---------------- nav behaviour + hero parallax ----------------
 let lastY = 0;

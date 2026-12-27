@@ -1,6 +1,6 @@
 // Shared helpers: formatting, animations, slots, delivery fee, WhatsApp/UPI.
-import { CONFIG, SETUP_PENDING } from "./config.js?v=20261227133510";
-import { DEMO } from "./store.js?v=20261227133510";
+import { CONFIG, SETUP_PENDING } from "./config.js?v=20261227134348";
+import { DEMO } from "./store.js?v=20261227134348";
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];

@@ -5,7 +5,7 @@
 //     so demo lo customer / owner / rider pages pakkapakkana chupinchochu.
 //   • LIVE mode  (Firebase config unte): Firestore free tier.
 // ============================================================
-import { CONFIG } from "./config.js?v=20261227133510";
+import { CONFIG } from "./config.js?v=20261227134348";
 
 export const DEMO = !CONFIG.firebase;
 
