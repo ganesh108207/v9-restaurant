@@ -109,7 +109,7 @@ export const upiLink = (o) =>
 
 // ---------- demo badge ----------
 export function demoBadge() {
-  if (!DEMO) return;
+  if (!DEMO || !CONFIG.showSetupBadge) return;
   const b = document.createElement("details");
   b.className = "demo-badge";
   b.innerHTML = `<summary><span class="pulse"></span>Demo mode</summary>

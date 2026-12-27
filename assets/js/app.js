@@ -1,6 +1,6 @@
 import { CONFIG } from "./config.js";
 import { MENU, ITEM_INDEX, minPrice } from "./menu.js";
-import { store, newId, newCode } from "./store.js";
+import { store, newId, newCode, DEMO } from "./store.js";
 import { $, $$, rupee, esc, toast, reveal, reduceMotion, buildSlots, isOpenNow, km, feeForKm, orderText, waLink, upiLink, demoBadge, makeMap, pin } from "./ui.js";
 
 // ---------------- state ----------------
@@ -451,9 +451,12 @@ $("#primaryBtn").onclick = async () => {
 // ---------------- success ----------------
 function showSuccess(o) {
   $("#sCode").textContent = o.code;
+  // Without Firebase the kitchen only hears about the order through WhatsApp
+  $("#sTitle").textContent = DEMO ? "One last step!" : "Order placed!";
   $("#sText").textContent = o.mode === "delivery"
     ? `We'll deliver ${o.slotLabel.startsWith("ASAP") ? "as soon as it's ready" : "in your slot: " + o.slotLabel}. Send it on WhatsApp so the kitchen confirms faster.`
     : `Pickup: ${o.slotLabel}. Show code ${o.code} at the counter.`;
+  if (DEMO) $("#sText").textContent = `Tap the green button to send order ${o.code} to V9 on WhatsApp. The kitchen starts once they reply.`;
   $("#sWa").href = waLink(orderText(o));
   $("#sTrack").href = `track.html?id=${o.id}`;
   const payBtn = $("#sPay"), qr = $("#qr");

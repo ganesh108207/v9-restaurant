@@ -8,7 +8,7 @@ let orders = [], activeId = null, watchId = null, simTimer = null, wake = null, 
 // ---------------- auth ----------------
 if (DEMO) {
   $("#emailField").style.display = "none"; $("#passLabel").textContent = "Demo PIN";
-  $("#loginHint").textContent = `Demo mode: PIN is ${CONFIG.demoPin}.`;
+  $("#loginHint").textContent = "Staff only.";
 }
 $("#loginForm").onsubmit = async (e) => {
   e.preventDefault();

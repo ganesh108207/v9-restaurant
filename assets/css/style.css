@@ -578,3 +578,5 @@ body.locked .demo-badge, .modal.open ~ .demo-badge { display: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .split .w > span, .fade-up { transform: none; opacity: 1; }
 }
+/* unconfirmed-price markers stay in menu.js data; hidden on the public site */
+.tag.confirm { display: none; }

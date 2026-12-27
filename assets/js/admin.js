@@ -10,7 +10,7 @@ if (DEMO) {
   $("#emailField").style.display = "none";
   $("#passLabel").textContent = "Demo PIN";
   $("#pass").type = "password"; $("#pass").inputMode = "numeric";
-  $("#loginHint").textContent = `Demo mode: PIN is ${CONFIG.demoPin}. With Firebase, staff sign in with email & password.`;
+  $("#loginHint").textContent = "Staff only.";
   $("#demoTab").hidden = false;
 }
 $("#loginForm").onsubmit = async (e) => {

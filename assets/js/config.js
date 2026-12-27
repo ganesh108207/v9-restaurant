@@ -14,10 +14,10 @@ export const CONFIG = {
   mapsUrl: "https://maps.app.goo.gl/aMrf1DNVz7i1GgNe7",
 
   // TODO: owner WhatsApp number, country code tho, + leda spaces lekunda
-  whatsapp: "",                     // e.g. "919876543210"  (empty = customer picks the chat)
-  phone: "",                        // TODO e.g. "+91 98765 43210"
+  whatsapp: "918328665316",
+  phone: "+91 83286 65316",
   // TODO: owner UPI ID (GPay / PhonePe / Paytm)
-  upiId: "",                        // TODO e.g. "name@okaxis"  (empty = UPI pay button hidden)
+  upiId: "8328665316@yespop",
   upiName: "V9 Restaurant",
 
   // TODO: timings confirm cheyali (24h format)
@@ -50,6 +50,7 @@ export const CONFIG = {
 
   // Demo dashboard PIN (Firebase lekunda demo mode lo matrame)
   demoPin: "9999",
+  showSetupBadge: false,           // true = "Demo mode" checklist badge chupistundi
 
   // ------------------------------------------------------------
   // Firebase — null unte site DEMO MODE lo run avtundi (browser lo
